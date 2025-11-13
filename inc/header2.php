@@ -1,0 +1,304 @@
+﻿<?php
+include('lib/Session.php');
+//include('config/db.php');
+Session::init();
+include'lib/Database.php';
+include'helpers/Format.php';
+//include'classes/Cart.php';
+spl_autoload_register(function($class){
+  include_once "classes/".$class.".php";
+});
+  $db   = new Database();
+  $fm   = new Format();
+  $pd   = new Product();
+  $cat  = new Category();
+  $ct   = new Cart();
+  $cmr  = new Customer();
+?>
+<?php
+$baseref="https://riverdeltabd.com/";
+  header("Cache-Control: no-cache, must-revalidate");
+  header("Pragma: no-cache"); 
+  header("Expires: Sat, 26 Jul 1997 05:00:00 GMT"); 
+  header("Cache-Control: max-age=2592000");
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from www.themesground.com/flipmart-demo/HTML/home.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 23 Apr 2018 13:53:08 GMT -->
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Online Shopping bd | River Delta Bd</title>
+<!--<link rel="shortcut icon" type=image/icon href="https://riverdeltabd.com/mrrimg/logo_rdb.png">-->
+<link rel="icon" href="https://riverdeltabd.com/mrrimg/logo_rdb.ico">
+<!-- Meta -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="description" content="River Delta Bd online shopping in bangladesh with free home delivery. Shop online for latest electronics, mobiles, fashion apparels. ✓Cash On Delivery ✓Low Prices">
+<meta name="author" content="Md. Masud ALi Reza | masud_al@yahoo.com | www.masudalireza.com">
+<meta name="keywords" content="Online Shopping bd, riverdeltabd, Web Design Company, Website development company, website design company Bangladesh, best web design company Bangladesh,,Web Design and Development Bangladesh, Fashion, Electronics, Mobiles, web hosting domain registration Dhaka Bangladesh, ecommerce solutions Bangladesh">
+<meta name="rights" content="Riverdeltabd" />
+  <link rel="canonical" href="https://www.riverdeltabd.com/" />
+  <link rel="shortlink" href="https://www.riverdeltabd.com/" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<meta http-equiv="Cache-control" content="public">
+<meta name="robots" content="all">
+
+<meta property="og:site_name" content="Online Shopping Bd" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.riverdeltabd.com/" />
+<meta name="twitter:card" content="summary" />
+<meta property="og:locality" content="Dhaka" />
+<meta property="og:region" content="Dhaka" />
+<meta property="og:country_name" content="Bangladesh" />
+<meta name="twitter:url" content="https://twitter.com.riverdeltabd" />
+
+
+<!-- Bootstrap Core CSS -->
+<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+
+<!-- Customizable CSS -->
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/blue.css">
+<link rel="stylesheet" href="assets/css/owl.carousel.css">
+<link rel="stylesheet" href="assets/css/owl.transitions.css">
+<link rel="stylesheet" href="assets/css/animate.min.css">
+<link rel="stylesheet" href="assets/css/rateit.css">
+<link rel="stylesheet" href="assets/css/bootstrap-select.min.css">
+
+<!-- Icons/Glyphs -->
+<link rel="stylesheet" href="assets/css/font-awesome.css">
+
+<!-- Fonts -->
+<link href='http://fonts.googleapis.com/css?family=Kreon:300,400,500,700' rel='stylesheet' type='text/css'>
+<link href='http://fonts.googleapis.com/css?family=Roboto:300,400,500,700' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,400italic,600,600italic,700,700italic,800' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-150934223-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-150934223-1');
+</script>
+<meta name="google-site-verification" content="HmZKXcKHsAC3GtjZp2_a__1LtSV56iiax7MeM2FIUbI" />
+
+<script type="application/ld+json">
+{
+	"@context": "http://schema.org",
+	"@type": "Person",
+	"familyName": "Reza",
+	"givenName": "Md. Masud Ali",
+	"worksFor": "https://riverdeltabd.com/",
+	"jobTitle": "Freelance Web Developer",
+	"alumniOf": "http://Notre Dame College",
+	"gender": "http://schema.org/Male",
+	"sameAs": ["https://twitter.com/riverdeltabd","https://www.facebook.com/riverdeltabd"]
+}
+</script>
+</head>
+<body class="cnt-home">
+<!--  HEADER -->
+<header class="header-style-1"> 
+  
+  <!-- TOP MENU -->
+  <div class="top-bar animate-dropdown" style="background-color:#004202">
+    <div class="container">
+      <div class="header-top-inner">
+        <div class="cnt-account">
+          <ul class="list-unstyled">
+            <?php
+              $chkCart = $ct->checkCartTable();
+              if($chkCart){ ?>
+                <li><a href="cart.php"><i class="icon fa fa-shopping-cart"></i><i>Cart</i></a></li>
+                <li><a href="payment.php"><i class="icon fa fa-check"></i><i>Payment</i></a></li>
+            <?php } ?>
+            <?php
+              $cmrId = Session::get("cmrId");
+              $chkOrder = $ct->checkOrder($cmrId);
+              if($chkOrder){ ?>
+                <li><a href="orderdetails.php"><i class="icon fa fa-shopping-cart"></i><i>Order</i></a></li>
+            <?php } ?>
+            <?php
+                $login = Session::get("cuslogin");
+                  if ($login){
+            ?>
+             <li><a href="profile.php"><i class="icon fa fa-user"></i><i>Profile</i></a> </li>
+            <?php } ?>
+            <!--
+            <li><a href="#"><i class="icon fa fa-user"></i>My Account</a></li>
+            -->
+            <?php
+                //$cmrId = Session::get("cmrId");
+              $checkwlist = $pd -> checkWlistData($cmrId); 
+                if($checkwlist){
+            ?>   
+            <li><a href="wishlist.php"><i class="icon fa fa-heart"></i><i>WishList</i></a> </li>
+            <?php } ?>
+            <?php
+                $cmrId = Session::get("cmrId");
+                $getPd = $pd -> getCompareData($cmrId); 
+                if($getPd){
+            ?>   
+            <li><a href="compare.php"><i class="icon fa fa-compare"><i>Compare</i></a> </li>
+            <?php }?>
+            <li><a href="<?php echo $baseref; ?>admin"><i class="icon fa fa-lock"></i><i>Admin Login</i></a></li>
+            <!--
+            <li><a href="#"><i class="icon fa fa-shopping-cart"></i>My Cart</a></li>
+            <li><a href="#"><i class="icon fa fa-check"></i>Checkout</a></li>
+            -->
+            <?php
+            $login = Session::get("cuslogin");
+            $CID=Session::get('cmrId');
+            if($login==false){
+                echo'<li><a href="https://riverdeltabd.com/login.php"><i class="icon fa fa-lock"></i><i>Login</i></a></li>&nbsp;';
+            }else{ ?>
+               <li><i class="fa fa-sign-out"></i><a href="https://riverdeltabd.com/checkout.php?cid=<?php  echo $CID; ?>"><i>Logout</i></a>&nbsp;</i>
+            <?php
+            }
+            ?>            
+          </ul>
+        </div>
+        <!-- /.cnt-account -->
+        
+        
+        <div class="clearfix"></div>
+      </div>
+      <!-- /.header-top-inner --> 
+    </div>
+    <!-- /.container --> 
+  </div>
+  <!-- /.header-top --> 
+  <!-- TOP MENU : END -->
+  <div class="main-header"  style="background-color:#d50326">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-3 logo-holder"> 
+          <!-- LOGO -->
+          <div class="logo" style="font-family: Kreon; font-size: 15pt; color: #fff"> <a href="index.php"> <img src="mrrimg/logo_rdb.png" height="65px" alt="River Delta Bd"><font color="#fff">RIVER DELTA BD</font> </a> </div>
+          <!-- LOGO : END --> 
+        </div>        
+        <div class="col-xs-12 col-sm-12 col-md-7 top-search-holder"> 
+          <!-- SEARCH AREA -->
+          <div class="search-area">
+            <form method="post" action="search.php">
+              <div class="control-group">
+			  <!--
+                <ul class="categories-filter animate-dropdown">
+                  <li class="dropdown"> <a class="dropdown-toggle"  data-toggle="dropdown" href="">Categories <b class="caret"></b></a>
+                    <ul class="dropdown-menu" role="menu" >
+                      <li class="menu-header">Computer</li>
+                      <li role="presentation"><a role="menuitem" tabindex="-1" href="">- Clothing</a></li>
+                      <li role="presentation"><a role="menuitem" tabindex="-1" href="">- Electronics</a></li>
+                      <li role="presentation"><a role="menuitem" tabindex="-1" href="">- Shoes</a></li>
+                      <li role="presentation"><a role="menuitem" tabindex="-1" href="">- Watches</a></li>
+                    </ul>
+                  </li>
+                </ul>
+				-->
+				<input name="search" class="search-field" placeholder="Search here..." />
+				<?php
+				/*
+					$subcatsearch="select * from tbl_subcategory";
+					$result=mysqli_query($conn, $subcatsearch);
+					while($row_subcat=mysqli_fetch_array($result)){
+						$scn=$row_subcat['subcatName'];
+				?>
+						<option name="<?php echo $scn ; ?>"> <?php echo $scn ; ?><option>
+				<?php
+					}
+					*/
+				?>
+                
+				<input type="submit" value="GO" class="search-button">
+                <!--<a class="search-button" href="#" ></a>--> </div>
+            </form>
+          </div>
+          <!-- SEARCH AREA : END --> 
+        </div>
+        
+        <div class="col-xs-12 col-sm-12 col-md-2 animate-dropdown top-cart-row" > 
+          <!-- SHOPPING CART DROPDOWN -->          
+          <div class="dropdown dropdown-cart"> <a href="#" class="dropdown-toggle lnk-cart" data-toggle="dropdown">
+            <div class="items-cart-inner">
+              <div class="basket"> <i class="glyphicon glyphicon-shopping-cart"></i> </div>
+              <?php
+                  $getPro = $ct -> getCartProduct();  
+                  if($getPro) {              
+                  $result=$getPro->fetch_assoc();
+                  }
+                  $getData = $ct->checkCartTable();
+                  if($getData){
+                    $sum = Session:: get("sum") ;
+                    $qty = Session:: get("qty") ;
+                    //echo "Tk." .$sum." | Qty: ".$qty;
+                ?>
+              
+              <div class="basket-item-count"><span class="count"><?php echo $qty; ?></span></div>
+              <div class="total-price-basket"> <span class="lbl">cart -</span> <span class="total-price"> 
+                
+                <span class="value">
+                <?php echo $sum; ?> 
+                </span> </span>
+                <?php
+                    }else{
+                    echo'<table><tr><td style="height:12px"></td></tr><tr><td style="text-align:center; font-size:8pt"><i>&nbsp;&nbsp;Empty&nbsp;&nbsp;</i></td></tr></table>';
+                  }
+                ?>                
+              </div>
+            </div>
+            </a>
+            <?php
+              if(isset($_GET['cid'])){
+                $cmrId = Session::get("cmrId");
+                $delData = $ct->delCustomerCart();
+                $delComp = $pd->delCompareData($cmrId);
+                Session::destroy();
+              }
+            ?>
+            <ul class="dropdown-menu">
+              <li>
+                <div class="cart-item product-summary">
+                  <div class="row">
+                    <div class="col-xs-4">
+                      <div class="image"> <a href="detail.php"><img src="admin/<?php echo $result['image']; ?>" ></a> </div>
+                    </div>
+                    <div class="col-xs-7">
+                      <h3 class="name">
+                        <a href="">
+                          <?php                           
+                          echo $fm->textShorten($result['productName'], 25); 
+                          ?>                          
+                        </a>
+                      </h3>
+                      <div class="price">Tk. <?php echo $sum; ?></div>
+                    </div>
+                    <div class="col-xs-1 action"> <a onclick="return confirm('Are you sure to Delete?');" href="?delpro=<?php echo $result['cartId']; ?><i class="fa fa-trash"></i></a> </div>
+                  </div>
+                </div>
+                <!-- /.cart-item -->
+                <div class="clearfix"></div>
+                <hr>
+                <div class="clearfix cart-total">
+                  <div class="pull-right"> <span class="text">Sub Total :</span><span class='price'>Tk. <?php echo $sum; ?></span> </div>
+                  <div class="clearfix"></div>
+                  <a href="checkout.php" class="btn btn-upper btn-primary btn-block m-t-20">Checkout</a> </div>
+                <!-- /.cart-total--> 
+                
+              </li>
+            </ul>
+            <!-- /.dropdown-menu--> 
+          </div>
+          <!-- /.dropdown-cart --> 
+          
+          <!-- SHOPPING CART DROPDOWN : END--> </div>
+        <!-- /.top-cart-row --> 
+      </div>
+      <!-- /.row --> 
+      
+    </div>
+    <!-- /.container --> 
+    
+  </div>
+  <!-- /.main-header --> 

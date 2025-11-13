@@ -1,0 +1,117 @@
+@charset "utf-8";
+#wrapper {
+	width: 751px;
+	margin-right: auto;
+	margin-bottom: 50;
+	margin-left: auto;
+	background-color:;
+	padding-top: 10px;
+	padding-right: 2px;
+	padding-bottom: 10px;
+	padding-left: 2px;
+}
+
+#container {
+	width: 150px;
+	height: 240px;
+	padding: 15px;
+	margin-right: 5px;
+	margin-left: 5px;
+	background-color:#ddd ;
+	
+	margin-top:10px;
+	margin-bottom: 15px;
+	float: left;
+	text-align: center;
+}
+#thumbnail {
+	margin-top: 20px;
+	width: 145px;
+	height: 125px;
+	margin-left: 0px;
+	margin-right: 0px;
+}
+#top {
+	margin-top: 0px;
+	height: 15px;	
+	padding: 3px;
+	font-family:Arial,Helvetica,sans-serif;
+	font-size: 11px;
+	word-wrap: break-word;
+	color:#BE1035;
+	border:solid 0px black;
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+}
+#info {
+	margin-top: 50px;
+	height: 15px;	
+	padding: 3px;
+	font-family:Arial,Helvetica,sans-serif;
+	font-size: 11px;
+	word-wrap: break-word;
+	color:#BE1035;
+	border:solid 0px black;
+}
+#message {
+	margin-top: 20px;
+	height: 15px;	
+	padding: 3px;
+	font-family:Arial,Helvetica,sans-serif;
+	font-size: 11px;
+	color:#000000;
+	border:solid 0px black;
+}
+#infor {
+	margin-top: 0px;
+	height: 15px;
+	width:150px;
+	padding: 3px;
+	font-family:Kreon;
+	font-size: 10pt;
+	word-wrap: break-word;
+	color:#BE1035;
+	border:solid 0px black;
+	margin-bottom: 5px;
+}
+.clear {
+	clear: both;
+}
+
+#upload {
+	margin-top: 50px;
+	width: 500px;
+	padding: 10px;
+	border: solid thin #999;
+}
+a:link {
+	color: #603;
+	text-decoration: none;
+}
+a:visited {
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: none;
+	color: #06C;
+}
+a:active {
+	text-decoration: none;
+}
+.success,.error {
+    border: 1px solid;
+    margin: 10px 0px;
+    padding:15px 10px 15px 50px;
+    background-repeat: no-repeat;
+    background-position: 10px center;
+}
+.success {
+    color: #4F8A10;
+    background-color: #DFF2BF;
+    background-image:url(../images/success.png);
+}
+.error {
+    color: #D8000C;
+    background-color: #FFBABA;
+    background-image: url(../images/error.png);
+}
